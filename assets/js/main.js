@@ -178,7 +178,7 @@ if (downloadModal && downloadForm) {
       trigger = button;
       resourceIdField.value = button.dataset.resourceId || '';
       resourceTitleField.value = button.dataset.resourceTitle || '';
-      selection.textContent = `Seleccionaste “${resourceTitleField.value}”. Ingresa tu correo para recibirla y registrar la descarga.`;
+      selection.textContent = `Seleccionaste “${resourceTitleField.value}”. Solo si prefieres recibir una copia por correo. No necesitas registrarte para descargarla directamente.`;
       status.textContent = '';
       downloadForm.hidden = false;
       selection.hidden = false;
@@ -284,8 +284,7 @@ document.querySelectorAll('[data-hotmart-link]').forEach(link => {
   link.addEventListener('click', () => {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'hotmart_product_click', {
-        product_name: link.dataset.hotmartLink,
-        link_url: link.getAttribute('href')
+        product_name: link.dataset.hotmartLink
       });
     }
   });
@@ -306,7 +305,6 @@ document.querySelectorAll('a[href^="https://wa.me/"]:not([data-private-contact])
       window.gtag('event', 'contact_click', {
         contact_method: 'whatsapp',
         link_location: linkLocation(link),
-        link_text: (link.textContent || link.getAttribute('aria-label') || '').trim(),
         page_path: window.location.pathname
       });
     }
@@ -319,7 +317,6 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
       window.gtag('event', 'contact_click', {
         contact_method: 'email',
         link_location: linkLocation(link),
-        link_text: (link.textContent || link.getAttribute('aria-label') || '').trim(),
         page_path: window.location.pathname
       });
     }

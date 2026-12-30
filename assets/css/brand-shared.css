@@ -1,0 +1,56 @@
+/* Identidad RW: fuentes locales y ajustes de accesibilidad compartidos. */
+@font-face{font-family:Inter;src:url('/assets/fonts/planificadores-2027/inter-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url('/assets/fonts/planificadores-2027/inter-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+.brand-logo,.footer-logo{width:64px;height:64px;flex:0 0 64px;box-shadow:none}
+.brand,.footer-brand{gap:16px}
+.floating-whatsapp{background:#137b45;color:#fff}
+.floating-whatsapp:focus-visible{outline:3px solid #07233c;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.download-email:focus-visible{outline:3px solid #213f48;outline-offset:2px}
+.privacy-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 20px;padding:9px 18px 0;margin:12px auto 0;font-size:.8rem;line-height:1.5;color:#e5edf2}
+.privacy-footer a,.privacy-footer button{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.privacy-footer button{background:none;border:0;padding:8px 2px;font:inherit;cursor:pointer}
+.privacy-footer a{display:inline-flex;align-items:center;min-height:36px}
+.contact-privacy-note{font-size:.85rem;line-height:1.55}
+.contact-actions .contact-privacy-note{max-width:36ch;margin:3px 0 0;text-align:left;color:#e5edf2}
+.home-planner{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;align-items:center;padding:30px 34px;background:#07233c;color:#fff;border-radius:18px;overflow:hidden}
+.home-planner-copy{min-width:0}
+.home-planner .kicker{color:#d1a95d;margin-bottom:8px}
+.home-planner h3{font:500 clamp(1.7rem,3.5vw,2.55rem)/1.15 Georgia,serif;letter-spacing:-.025em;margin:0 0 11px}
+.home-planner h3 span{color:#d1a95d}
+.home-planner p:not(.kicker){color:#e5edf2;max-width:53ch;margin:0 0 16px}
+.home-planner .button{background:#d1a95d;color:#07233c;border-radius:8px;min-height:46px;white-space:normal;text-align:center}
+.home-planner .home-planner-note{font-size:.8rem;margin:9px 0 0!important}
+.home-planner-image{display:block;max-width:360px;justify-self:center;width:100%;padding:6px;background:#fff;border-radius:4px;transform:rotate(1.5deg);box-shadow:0 10px 24px #0003}
+.home-planner-image img{width:100%;height:auto}
+.home-planner :focus-visible{outline:3px solid #d1a95d;outline-offset:4px}
+.rw-analytics-panel{box-sizing:border-box;position:fixed;left:16px;bottom:16px;z-index:150;max-width:min(420px,calc(100vw - 94px));max-height:calc(100dvh - 110px);overflow:auto;background:#f8f6f1;color:#07233c;border:1px solid #d0d8dc;border-radius:12px;padding:16px 18px;box-shadow:0 8px 32px #07233c25;font:400 13px/1.5 Inter,Arial,sans-serif}
+.rw-analytics-panel[hidden]{display:none!important}
+.rw-analytics-panel h2{font:700 15px/1.3 Inter,Arial,sans-serif;letter-spacing:normal;margin:0 0 7px}
+.rw-analytics-panel p{font:inherit;color:#42525c;margin:0 0 10px}
+.rw-analytics-panel a{color:#213f48;text-decoration:underline;text-underline-offset:3px}
+.rw-analytics-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rw-analytics-actions button{font:700 12px/1.3 Inter,Arial,sans-serif;cursor:pointer;flex:1 1 105px;min-height:40px;padding:8px 10px;border:1px solid #213f48;border-radius:6px;background:#fff;color:#07233c}
+.rw-analytics-panel :focus-visible{outline:3px solid #213f48;outline-offset:3px}
+.rw-analytics-panel button:hover{background:#e6ebec}
+.rw-analytics-status{font-size:.82rem}
+.planner-page header .brand img,.planner-page footer .brand img{width:64px;height:64px;flex:0 0 64px}
+.planner-page .nav{position:relative}
+.planner-page .nav-links{max-height:calc(100dvh - 80px);overflow-y:auto}
+.planner-page a:focus-visible,.planner-page button:focus-visible{outline-color:#213f48}
+.planner-page header :focus-visible,.planner-page .hero :focus-visible,.planner-page footer :focus-visible{outline-color:#d1a95d}
+.planner-page .menu-toggle{min-height:44px}
+@media(max-width:760px){
+  .planner-page .nav-links{max-height:calc(100dvh - 70px)}
+  .home-planner{grid-template-columns:1fr;gap:20px;padding:24px 22px}
+  .home-planner-image{max-width:290px;justify-self:start}
+  .brand,.footer-brand{gap:10px}
+  .privacy-footer{justify-content:flex-start}
+}
+@media(max-width:420px){
+  .rw-analytics-panel{left:10px;bottom:10px;max-width:calc(100vw - 80px);padding:12px;max-height:46dvh}
+  .rw-analytics-actions button{flex-basis:95px}
+  .planner-page .brand{gap:8px}
+}
+
+.resources-page .resource-card h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(1.62rem,2vw,1.95rem);line-height:1.13;letter-spacing:-.035em;margin-bottom:13px}
+@media(max-width:640px){.resources-page .resource-card h3{font-size:clamp(1.7rem,8vw,2rem)}}
