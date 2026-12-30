@@ -111,3 +111,18 @@ html[data-rw-contrast="high"] :is(.contact-panel,.social-invite-card,.home-plann
 html[data-rw-contrast="high"] :is(.kicker,.kicker-light,.hero-meta-item svg,.share-page-button svg){color:#111!important}
 html[data-rw-contrast="high"] .rw-access-dialog .rw-access-done{color:#fff!important}
 @media(prefers-reduced-motion:reduce){.rw-access-dialog,.rw-access-dialog *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Acceso directo a las preferencias, junto al contacto flotante. */
+.rw-access-float{position:fixed;right:23px;bottom:23px;z-index:80;display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid #d1a95d;border-radius:50%;background:#07233c;color:#fff;box-shadow:0 6px 20px #07233c40;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.rw-access-float.rw-access-above-whatsapp{bottom:90px}
+.rw-access-float .rw-access-icon{width:28px;height:28px;stroke-width:1.9}
+.rw-access-float:focus-visible{outline:3px solid #07233c;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@media(hover:hover){.rw-access-float:hover{transform:translateY(-2px);box-shadow:0 10px 24px #07233c55}}
+@media(max-width:640px){
+  .rw-access-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .rw-access-float.rw-access-above-whatsapp{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+html[data-rw-contrast="high"] .rw-access-float{background:#111!important;color:#fff!important;border:2px solid #fff!important;outline:1px solid #111}
+html[data-rw-contrast="high"] .rw-access-float:focus-visible{outline:3px solid #111!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:reduce){.rw-access-float{transition:none}}
+@media(forced-colors:active){.rw-access-float{background:ButtonFace;color:ButtonText;border:2px solid ButtonText}}
