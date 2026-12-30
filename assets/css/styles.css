@@ -477,7 +477,7 @@ body.modal-open{overflow:hidden}
   .clinical-areas>article:last-child{
     grid-column:1/-1;
     display:grid;
-    grid-template-columns:44px minmax(200px,.75fr) minmax(0,1.25fr);
+    grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
     align-items:center;
     gap:24px;
     padding:30px 34px;
@@ -499,3 +499,6 @@ body.modal-open{overflow:hidden}
 
 /* Numeración legible de recursos en fondos claros; el dorado queda como acento. */
 .resource-number{color:#213F48}
+
+.process-list h3{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+.patient-hero .contact-privacy-note{margin:14px 0 0;max-width:58ch;color:#e5edf2}

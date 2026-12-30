@@ -178,7 +178,7 @@ if (downloadModal && downloadForm) {
       trigger = button;
       resourceIdField.value = button.dataset.resourceId || '';
       resourceTitleField.value = button.dataset.resourceTitle || '';
-      selection.textContent = `Seleccionaste “${resourceTitleField.value}”. Solo si prefieres recibir una copia por correo. No necesitas registrarte para descargarla directamente.`;
+      selection.textContent = `Recibe «${resourceTitleField.value}» por correo.`;
       status.textContent = '';
       downloadForm.hidden = false;
       selection.hidden = false;
@@ -222,7 +222,7 @@ if (downloadModal && downloadForm) {
 
   window.addEventListener('message', event => {
     const data = event.data;
-    if (event.source !== requestFrame?.contentWindow || !allowedMessageOrigins.has(event.origin)) return;
+    if (!requestInProgress || !activeNonce || event.source !== requestFrame?.contentWindow || !allowedMessageOrigins.has(event.origin)) return;
     if (!data || data.source !== 'rolf-download' || data.type !== 'request' || data.nonce !== activeNonce) return;
 
     finishRequest();
@@ -383,3 +383,4 @@ document.querySelectorAll('a[target="_blank"]').forEach(link => {
     link.append(span);
   }
 });
+

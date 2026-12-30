@@ -25,11 +25,12 @@ const submitButton = form?.querySelector('[type="submit"]');
 const query = new URLSearchParams(window.location.search);
 const token = String(query.get('token') || '').trim().toLowerCase();
 const resourceId = String(query.get('resource_id') || '').trim();
-const resource = RESOURCES[resourceId];
+const resource = Object.prototype.hasOwnProperty.call(RESOURCES, resourceId) ? RESOURCES[resourceId] : null;
 const validToken = /^[a-f0-9]{64}$/.test(token);
 let confirmationTimer = 0;
 let confirmationInProgress = false;
 let activeNonce = '';
+const allowedMessageOrigins = new Set(['https://script.google.com', 'https://script.googleusercontent.com']);
 
 const createRequestNonce = () => {
   if (!window.crypto?.getRandomValues) return '';
@@ -56,6 +57,7 @@ if (!form || !frame || !submitButton || !nonceField || !resource || !validToken)
   form.hidden = false;
 
   window.addEventListener('message', event => {
+    if (!confirmationInProgress || !activeNonce || event.source !== frame.contentWindow || !allowedMessageOrigins.has(event.origin)) return;
     const data = event.data;
     if (!data || data.source !== 'rolf-download' || data.type !== 'confirm_download' || data.nonce !== activeNonce) return;
 
@@ -91,3 +93,4 @@ if (!form || !frame || !submitButton || !nonceField || !resource || !validToken)
     HTMLFormElement.prototype.submit.call(form);
   });
 }
+
