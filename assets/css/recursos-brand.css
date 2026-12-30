@@ -112,3 +112,19 @@ body.resources-page, body.resource-landing {
   :is(.resources-page,.resource-landing) .resource-cover img,
   :is(.resources-page,.resource-landing) .button {transition:none}
 }
+
+/* Ajuste final: previsualización completa y acción principal compacta. */
+.resources-page #guias-gratuitas {scroll-margin-top:24px}
+.resources-page .resource-cover {
+  aspect-ratio:auto; height:clamp(238px,21vw,278px);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.resources-page .resource-cover img {
+  flex:0 1 auto;width:auto;height:100%;max-height:100%;max-width:100%;
+  object-fit:contain;object-position:center;
+}
+.resource-landing .guide-cta .button {width:auto;min-width:218px;justify-content:space-between}
+@media(max-width:760px) {
+  .resources-page .resource-cover {aspect-ratio:auto;height:268px}
+  .resource-landing .guide-cta .button {width:100%;min-width:0}
+}
