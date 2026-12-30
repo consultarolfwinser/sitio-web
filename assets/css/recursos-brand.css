@@ -1,0 +1,114 @@
+/* Biblioteca gratuita · Identidad RW, manual v2.2. Estilos acotados a recursos. */
+@font-face {
+  font-family: Inter;
+  src: url('/assets/fonts/planificadores-2027/inter-regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('/assets/fonts/planificadores-2027/inter-bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+body.resources-page, body.resource-landing {
+  --paper:#F8F6F1; --ink:#07233C; --deep:#07233C; --deep-2:#213F48;
+  --muted:#5F6F78; --accent:#D1A95D; --white:#FFF;
+  font-family:Inter,Arial,ui-sans-serif,sans-serif;
+  font-weight:400; line-height:1.6;
+}
+:is(.resources-page,.resource-landing) h1,
+:is(.resources-page,.resource-landing) h2 {
+  font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.01em;
+  line-height:1.08;
+}
+:is(.resources-page,.resource-landing) .kicker {
+  font-weight:700; letter-spacing:.12em; color:var(--muted);
+}
+:is(.resources-page,.resource-landing) .kicker-light {color:var(--accent)}
+:is(.resources-page,.resource-landing) .brand {gap:17px}
+:is(.resources-page,.resource-landing) .brand-logo,
+:is(.resources-page,.resource-landing) .footer-logo {
+  width:72px; height:72px; flex:0 0 72px; border-radius:50%; box-shadow:none;
+}
+:is(.resources-page,.resource-landing) .footer-brand {gap:17px}
+:is(.resources-page,.resource-landing) .nav-shell {min-height:90px;gap:22px}
+:is(.resources-page,.resource-landing) #menu-principal {gap:18px}
+:is(.resources-page,.resource-landing) #menu-principal a {font-size:.78rem;font-weight:700}
+:is(.resources-page,.resource-landing) #menu-principal .nav-action {padding:10px 15px}
+:is(.resources-page,.resource-landing) .button {border-radius:8px;font-weight:700;min-height:46px;line-height:1.35;text-align:center}
+:is(.resources-page,.resource-landing) .resource-detail-link {font-weight:700;color:var(--deep-2)}
+:is(.resources-page,.resource-landing) .button-download {background:var(--deep);color:var(--white);justify-content:space-between;gap:10px}
+:is(.resources-page,.resource-landing) .button-download:hover {background:var(--deep-2)}
+:is(.resources-page,.resource-landing) .resource-email-option {
+  font-weight:400; min-height:44px; padding:8px 0; text-align:center; align-self:stretch;
+}
+.resources-page .resource-library[aria-label="Recursos disponibles"] {background:var(--paper);padding-top:54px}
+.resources-page .resource-library[aria-label="Recursos disponibles"] .resource-collection-heading {margin-top:0;margin-bottom:25px}
+.resources-page .planner-collection {background:var(--paper)}
+.resources-page .planner-feature {background:var(--white);border-radius:14px}
+.resources-page .planner-feature-copy h2 span {color:var(--ink);border-bottom:2px solid var(--accent)}
+.resources-page .planner-primary {border-radius:8px}
+.resources-page .resource-grid {gap:20px}
+.resources-page .resource-card {
+  background:var(--white);border:1px solid rgba(7,35,60,.15);
+  border-radius:12px;box-shadow:0 5px 18px rgba(7,35,60,.06);
+  overflow:hidden;
+}
+.resources-page .resource-cover {
+  aspect-ratio: 4/2.65; display:grid;place-items:center;
+  padding:17px 22px;background:var(--paper);border-bottom:1px solid var(--line);
+}
+.resources-page .resource-cover img {
+  width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center;
+  display:block;box-shadow:0 3px 13px rgba(7,35,60,.13);border:1px solid rgba(7,35,60,.10);
+}
+.resources-page .resource-card-body {padding:23px 22px 18px;gap:0}
+.resources-page .resource-meta {font-size:.70rem;letter-spacing:.10em;font-weight:700;line-height:1.45;margin-bottom:10px}
+.resources-page .resource-meta .resource-format {display:block;font-size:.68rem;letter-spacing:0;text-transform:none;font-weight:400;margin-top:3px}
+.resources-page .resource-card h2 {font-weight:400;line-height:1.13;margin-bottom:13px}
+.resources-page .resource-card-body>p:not(.resource-meta) {font-size:.92rem;line-height:1.55;color:var(--muted)}
+.resources-page .resource-guidance {background:var(--white)}
+.resources-page .download-dialog {background:var(--paper);color:var(--ink)}
+.resource-landing .resource-landing-hero img {width:min(100%,310px);height:auto;border-radius:3px}
+.resource-landing .resource-landing-hero .guide-cta {display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.resource-landing .guide-cta .button {background:var(--accent);color:var(--ink);border:0;gap:16px}
+.resource-landing .guide-cta .button:hover {background:#E4BD73}
+.resource-landing .guide-cta .guide-back {
+  text-decoration:underline;text-underline-offset:5px;font-size:.85rem;color:var(--white);min-height:44px;display:inline-flex;align-items:center
+}
+.resource-landing .guide-format-note {color:var(--paper);font-size:.78rem;margin:13px 0 0}
+.resource-landing .seo-prose .button-download {width:auto;justify-content:center}
+.resource-landing .seo-related {background:var(--paper)}
+.resource-landing .seo-card {background:var(--white);border-radius:12px}
+@media(max-width:1190px) {
+  :is(.resources-page,.resource-landing) .site-header .menu-button {display:block}
+  :is(.resources-page,.resource-landing) .site-header #menu-principal {
+    display:none;position:absolute;top:90px;left:0;right:0;max-height:calc(100dvh - 90px);
+    overflow-y:auto;flex-direction:column;align-items:stretch;gap:4px;padding:16px 24px 24px;
+    background:var(--deep);box-shadow:0 18px 30px rgba(7,35,60,.15);
+  }
+  :is(.resources-page,.resource-landing) .site-header #menu-principal.open {display:flex}
+  :is(.resources-page,.resource-landing) #menu-principal a {display:flex;align-items:center;min-height:44px}
+  :is(.resources-page,.resource-landing) #menu-principal .nav-action {justify-content:center}
+}
+@media(max-width:760px) {
+  :is(.resources-page,.resource-landing) .nav-shell {min-height:84px;gap:12px}
+  :is(.resources-page,.resource-landing) .brand {gap:12px}
+  :is(.resources-page,.resource-landing) .site-header #menu-principal {top:84px;max-height:calc(100dvh - 84px)}
+  :is(.resources-page,.resource-landing) .brand-name {font-size:.87rem}
+  :is(.resources-page,.resource-landing) .brand-role {font-size:.57rem;letter-spacing:.07em}
+  .resources-page .resource-grid {grid-template-columns:1fr;gap:16px}
+  .resources-page .resource-card:last-child {grid-column:auto;width:auto}
+  .resources-page .resource-cover {aspect-ratio:4/2.65}
+  .resources-page .resource-card-body {padding:20px}
+  .resource-landing .resource-landing-hero img {justify-self:center;width:min(255px,75vw)}
+  .resource-landing .guide-cta {align-items:stretch}
+  .resource-landing .guide-cta .button,.resource-landing .seo-prose .button-download {width:100%}
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.resources-page,.resource-landing) .resource-cover img,
+  :is(.resources-page,.resource-landing) .button {transition:none}
+}
