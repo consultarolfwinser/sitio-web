@@ -3,17 +3,21 @@
   const doc = document;
   const root = doc.documentElement;
   const key = 'rw-accessibility-v1';
-  const defaults = { contrast: false, largeText: false };
+  const defaults = { contrast: false, size: 'normal', simple: false, motion: false };
   function readPrefs() {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
-      return { contrast: saved.contrast === true, largeText: saved.largeText === true };
+      const size = ['normal','medium','large'].includes(saved.size) ? saved.size : saved.largeText === true ? 'medium' : 'normal';
+      return { contrast: saved.contrast === true, size, simple: saved.simple === true, motion: saved.motion === true };
     } catch (_) { return { ...defaults }; }
   }
   let prefs = readPrefs();
   function apply() {
     if (prefs.contrast) root.dataset.rwContrast = 'high'; else delete root.dataset.rwContrast;
-    if (prefs.largeText) root.dataset.rwText = 'large'; else delete root.dataset.rwText;
+    if (prefs.size !== 'normal') root.dataset.rwText = prefs.size; else delete root.dataset.rwText;
+    if (prefs.simple) root.dataset.rwReading = 'simple'; else delete root.dataset.rwReading;
+    if (prefs.motion) root.dataset.rwMotion = 'reduce'; else delete root.dataset.rwMotion;
+    doc.dispatchEvent(new CustomEvent('rw:accessibilitychange'));
   }
   function save() {
     apply();
@@ -24,12 +28,19 @@
   dialog.className = 'rw-access-dialog';
   dialog.id = 'rw-access-dialog';
   dialog.setAttribute('aria-labelledby', 'rw-access-title');
-  dialog.innerHTML = '<div class="rw-access-head"><h2 id="rw-access-title">Accesibilidad</h2><button class="rw-access-close" type="button" aria-label="Cerrar preferencias de accesibilidad">×</button></div><p>Adapta la lectura a tus preferencias. Los ajustes se mantienen al navegar por el sitio.</p><label class="rw-access-option"><input type="checkbox" id="rw-access-contrast"><span><strong>Alto contraste</strong><small>Mayor contraste y enlaces subrayados para distinguir la información sin depender solo del color.</small></span></label><label class="rw-access-option"><input type="checkbox" id="rw-access-text"><span><strong>Texto ampliado</strong><small>Aumenta el tamaño de lectura.</small></span></label><div class="rw-access-actions"><button type="button" class="rw-access-reset">Restablecer</button><button type="button" class="rw-access-done">Listo</button></div>';
+  dialog.innerHTML = '<div class="rw-access-head"><h2 id="rw-access-title">Accesibilidad</h2><button class="rw-access-close" type="button" aria-label="Cerrar preferencias de accesibilidad">×</button></div><p>Adapta la lectura a tus preferencias. Los ajustes se mantienen al navegar por el sitio.</p><label class="rw-access-option"><input type="checkbox" id="rw-access-contrast"><span><strong>Alto contraste</strong><small>Mayor contraste y enlaces subrayados.</small></span></label><fieldset class="rw-access-size"><legend>Tamaño del texto</legend><div class="rw-access-size-choices"><label><input type="radio" name="rw-access-size" value="normal">Normal</label><label><input type="radio" name="rw-access-size" value="medium">Mediano</label><label><input type="radio" name="rw-access-size" value="large">Grande</label></div></fieldset><label class="rw-access-option"><input type="checkbox" id="rw-access-simple"><span><strong>Lectura simplificada</strong><small>Menos fondos decorativos, más espacio entre textos y sin avance automático de imágenes.</small></span></label><label class="rw-access-option"><input type="checkbox" id="rw-access-motion"><span><strong>Reducir movimiento</strong><small>Desactiva animaciones y el avance automático de imágenes.</small></span></label><div class="rw-access-actions"><button type="button" class="rw-access-reset">Restablecer</button><button type="button" class="rw-access-done">Listo</button></div>';
   doc.body.append(dialog);
   const contrast = dialog.querySelector('#rw-access-contrast');
-  const large = dialog.querySelector('#rw-access-text');
+  const sizes = [...dialog.querySelectorAll('input[name="rw-access-size"]')];
+  const simple = dialog.querySelector('#rw-access-simple');
+  const motion = dialog.querySelector('#rw-access-motion');
   let opener = null;
-  function sync() { contrast.checked = prefs.contrast; large.checked = prefs.largeText; }
+  function sync() {
+    contrast.checked = prefs.contrast;
+    sizes.forEach(input => { input.checked = input.value === prefs.size; });
+    simple.checked = prefs.simple;
+    motion.checked = prefs.motion;
+  }
   sync();
   function open(event) {
     opener = event.currentTarget;
@@ -49,7 +60,9 @@
   }
   dialog.addEventListener('close', restoreFocus);
   contrast.addEventListener('change', () => { prefs.contrast = contrast.checked; save(); });
-  large.addEventListener('change', () => { prefs.largeText = large.checked; save(); });
+  sizes.forEach(input => input.addEventListener('change', () => { if (input.checked) { prefs.size = input.value; save(); } }));
+  simple.addEventListener('change', () => { prefs.simple = simple.checked; save(); });
+  motion.addEventListener('change', () => { prefs.motion = motion.checked; save(); });
   dialog.querySelector('.rw-access-reset').addEventListener('click', () => { prefs = { ...defaults }; save(); sync(); });
   dialog.querySelector('.rw-access-done').addEventListener('click', close);
   dialog.querySelector('.rw-access-close').addEventListener('click', close);

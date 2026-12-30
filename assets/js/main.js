@@ -48,6 +48,7 @@ if (carousel) {
   const previous = carousel.querySelector('[data-carousel-prev]');
   const next = carousel.querySelector('[data-carousel-next]');
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionReduced = () => motionPreference.matches || document.documentElement.dataset.rwMotion === 'reduce' || document.documentElement.dataset.rwReading === 'simple';
   let userPaused = false;
   let pointerInside = false;
   let focusInside = carousel.contains(document.activeElement);
@@ -76,13 +77,13 @@ if (carousel) {
   const stopCarousel = () => window.clearInterval(timer);
   const startCarousel = () => {
     stopCarousel();
-    if (!motionPreference.matches && !userPaused && !pointerInside && !focusInside && !document.hidden && slides.length > 1) {
+    if (!motionReduced() && !userPaused && !pointerInside && !focusInside && !document.hidden && slides.length > 1) {
       timer = window.setInterval(() => showSlide(current + 1), 6000);
     }
   };
   const updatePlayback = () => {
-    pauseButton.disabled = motionPreference.matches;
-    pauseButton.textContent = motionPreference.matches
+    pauseButton.disabled = motionReduced();
+    pauseButton.textContent = motionReduced()
       ? 'Movimiento automático desactivado'
       : userPaused ? 'Reanudar imágenes' : 'Pausar imágenes';
     startCarousel();
@@ -122,6 +123,7 @@ if (carousel) {
   });
   document.addEventListener('visibilitychange', startCarousel);
   motionPreference.addEventListener('change', updatePlayback);
+  document.addEventListener('rw:accessibilitychange', updatePlayback);
 
   showSlide(0);
   updatePlayback();
