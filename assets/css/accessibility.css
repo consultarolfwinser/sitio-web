@@ -126,3 +126,12 @@ html[data-rw-contrast="high"] .rw-access-float{background:#111!important;color:#
 html[data-rw-contrast="high"] .rw-access-float:focus-visible{outline:3px solid #111!important;outline-offset:3px!important}
 @media(prefers-reduced-motion:reduce){.rw-access-float{transition:none}}
 @media(forced-colors:active){.rw-access-float{background:ButtonFace;color:ButtonText;border:2px solid ButtonText}}
+
+/* Contacto flotante común también en plantillas con estilos propios. */
+.floating-whatsapp{position:fixed;right:20px;bottom:20px;z-index:80;display:grid;place-items:center;width:58px;height:58px;padding:0;box-sizing:border-box;border-radius:50%;background:#137b45;color:#fff;text-decoration:none;box-shadow:0 14px 32px rgba(0,0,0,.23);transition:transform .25s ease,box-shadow .25s ease}
+.floating-whatsapp svg{display:block;width:32px;height:32px;fill:currentColor}
+.floating-whatsapp:focus-visible{outline:3px solid #07233c;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@media(hover:hover){.floating-whatsapp:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 38px rgba(0,0,0,.28)}}
+@media(max-width:640px){.floating-whatsapp{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:56px;height:56px}.floating-whatsapp svg{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){.floating-whatsapp{transition:none}}
+@media(forced-colors:active){.floating-whatsapp{background:ButtonFace;color:ButtonText;border:2px solid ButtonText}}
