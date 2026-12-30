@@ -355,7 +355,7 @@ if (seoCta && !document.querySelector('[data-editorial-follow]')) {
   const follow = document.createElement('section');
   follow.className = 'editorial-follow';
   follow.dataset.editorialFollow = '';
-  follow.innerHTML = `<div class="shell editorial-follow-card"><div><p class="kicker">Continúa la conversación</p><h2>Salud mental desde la vida cotidiana.</h2><p>Si este contenido te ayudó, puedes seguirme para encontrar nuevas orientaciones sobre rutinas, estudio, trabajo, autonomía y participación.</p></div><div class="editorial-follow-actions"><a class="button button-outline social-instagram" href="https://www.instagram.com/t.o.rolfwinser/" target="_blank" rel="noopener">Seguir en Instagram</a><a class="button button-outline social-tiktok" href="https://www.tiktok.com/@t.o.rolfwinser" target="_blank" rel="noopener">Ver contenidos en TikTok</a></div></div>`;
+  follow.innerHTML = `<div class="shell editorial-follow-card"><div><p class="kicker">Continúa la conversación</p><h2>Salud mental desde la vida cotidiana.</h2><p>Si este contenido te ayudó, puedes seguirme para encontrar nuevas orientaciones sobre rutinas, estudio, trabajo, autonomía y participación.</p></div><div class="editorial-follow-actions"><a class="button button-outline social-instagram" href="https://www.instagram.com/t.o.rolfwinser/" target="_blank" rel="noopener">Seguir en Instagram</a><a class="button button-outline social-tiktok" href="https://www.tiktok.com/@t.o_rolfwinser" target="_blank" rel="noopener">Ver contenidos en TikTok</a></div></div>`;
   seoCta.before(follow);
 }
 
