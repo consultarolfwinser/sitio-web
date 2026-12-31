@@ -75,7 +75,8 @@
       panel.className='rw-analytics-panel';
       panel.setAttribute('aria-label','Preferencias de estadísticas');
       panel.innerHTML='<h2 tabindex="-1">Estadísticas opcionales</h2><p>Para mejorar esta web, podemos medir visitas y descargas con Google Analytics. Puedes continuar y descargar todos los recursos sin aceptar.</p><a href="/privacidad.html">Más información sobre privacidad</a><div class="rw-analytics-actions"><button type="button" data-rw-choice="reject">Rechazar</button><button type="button" data-rw-choice="accept">Aceptar estadísticas</button></div>';
-      document.body.append(panel);
+      const footer = document.querySelector('footer');
+      if (footer) footer.before(panel); else document.body.append(panel);
       panel.querySelectorAll('[data-rw-choice]').forEach(el=>el.addEventListener('click',()=>decide(el.dataset.rwChoice)));
     }
     opener=trigger||null;

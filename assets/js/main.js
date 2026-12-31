@@ -1,6 +1,6 @@
 const header = document.querySelector('[data-header]');
 const menuButton = document.querySelector('.menu-button');
-const menu = document.querySelector('nav');
+const menu = document.querySelector('#menu-principal');
 const year = document.querySelector('[data-year]');
 
 const setMenuState = (open, { returnFocus = false } = {}) => {
@@ -144,10 +144,21 @@ if (downloadModal && downloadForm) {
   const submitButton = downloadForm.querySelector('[type="submit"]');
   const successPanel = downloadModal.querySelector('[data-download-success]');
   const allowedMessageOrigins = new Set(['https://script.google.com', 'https://script.googleusercontent.com']);
-  const backgroundElements = [
-    ...document.querySelectorAll('body > header, body > footer, body > .floating-whatsapp'),
-    ...document.querySelectorAll('main > :not([data-download-modal])')
-  ];
+  let backgroundElements = [];
+  const isolateModal = () => {
+    // Conservar los estados previos y excluir solo la rama del formulario.
+    const siblings = [];
+    for (let branch = downloadModal; branch && branch !== document.body; branch = branch.parentElement) {
+      siblings.push(...[...branch.parentElement.children].filter(el =>
+        el !== branch && !el.matches('script, style, link, template') && !el.hasAttribute('inert')));
+    }
+    backgroundElements = siblings;
+    backgroundElements.forEach(element => element.setAttribute('inert', ''));
+  };
+  const releaseModal = () => {
+    backgroundElements.forEach(element => element.removeAttribute('inert'));
+    backgroundElements = [];
+  };
   let trigger = null;
   let requestTimer = 0;
   let requestInProgress = false;
@@ -171,7 +182,7 @@ if (downloadModal && downloadForm) {
     if (requestInProgress) finishRequest();
     downloadModal.hidden = true;
     document.body.classList.remove('modal-open');
-    backgroundElements.forEach(element => element.removeAttribute('inert'));
+    releaseModal();
     trigger?.focus();
   };
 
@@ -187,7 +198,7 @@ if (downloadModal && downloadForm) {
       if (successPanel) successPanel.hidden = true;
       downloadModal.hidden = false;
       document.body.classList.add('modal-open');
-      backgroundElements.forEach(element => element.setAttribute('inert', ''));
+      isolateModal();
       emailField?.focus();
 
       if (typeof window.gtag === 'function') {
@@ -338,7 +349,7 @@ document.querySelectorAll('[data-track-event]').forEach(link => {
   link.addEventListener('click', () => {
     if (typeof window.gtag === 'function') {
       window.gtag('event', link.dataset.trackEvent, {
-        link_url: link.getAttribute('href'),
+        link_location: linkLocation(link),
         page_path: window.location.pathname
       });
     }

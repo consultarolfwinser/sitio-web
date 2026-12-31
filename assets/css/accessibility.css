@@ -193,3 +193,25 @@ html[data-rw-text="large"] .social-invite-compact .social-platform{width:auto;mi
 html[data-rw-text="large"] .hero-meta{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 html[data-rw-text="large"] .hero-meta-item{overflow-wrap:anywhere}
 @media(max-width:640px){html[data-rw-text="large"] .rw-access-size-choices label{flex-basis:100%}}
+
+/* Reflujo, foco visible y controles de coordinación. */
+@media (max-width:1200px) {
+  .site-header #menu-principal a,
+  .planner-page .nav-links a { white-space:normal; overflow-wrap:anywhere; }
+  .site-header #menu-principal { max-height:calc(100dvh - 84px); overflow-y:auto; overscroll-behavior:contain; }
+}
+html:is([data-rw-text="medium"],[data-rw-text="large"]) :is(.site-header #menu-principal a,.planner-page .nav-links a) { white-space:normal; overflow-wrap:anywhere; }
+.privacy-page .privacy-top :focus-visible { outline:3px solid #d1a95d; outline-offset:4px; }
+.privacy-page .privacy-choice button,.privacy-footer button,.privacy-footer a { min-height:44px; }
+.rw-analytics-panel { font-size:.9rem; }
+.rw-analytics-panel h2 { font-size:1rem; }
+.rw-analytics-actions button { min-height:44px; font-size:.875rem; }
+html:is([data-rw-text="medium"],[data-rw-text="large"]) .rw-analytics-panel { font-size:.9rem; }
+html:is([data-rw-text="medium"],[data-rw-text="large"]) .rw-analytics-actions button { font-size:.875rem; }
+@media(max-width:640px) {
+  /* En pantallas pequeñas, el consentimiento no cubre la lectura ni los botones flotantes. */
+  .rw-analytics-panel { position:static; max-width:calc(100% - 32px); width:420px; max-height:none; margin:16px auto; overflow:visible; }
+  .rw-analytics-actions button { min-width:0; }
+  .contact-actions a { max-width:100%; overflow-wrap:anywhere; white-space:normal; }
+}
+html[data-rw-contrast="high"] .privacy-page .privacy-top :focus-visible { outline-color:#111!important; }

@@ -34,3 +34,9 @@ Para sumar un nuevo recurso, se debe incorporar el PDF, su imagen de portada, un
 - Se añadieron páginas estratégicas de servicio/local, hub de orientación, contenidos temáticos y landings indexables de recursos.
 - Sitemap actualizado y enlazado interno ampliado.
 - No se encontró una metaetiqueta `google-site-verification` en el ZIP recibido; no se añadió ni eliminó ninguna. Si Search Console usa verificación por DNS o Analytics, se mantiene sin cambios.
+
+## Control preventivo antes de publicar
+
+Ejecutar `python3 scripts/check_site.py` desde una copia del repositorio. La revisión comprueba destinos internos, anclas, identificadores duplicados, atributos alternativos de imágenes, archivos PDF enlazados y exclusión de analítica en páginas de pacientes y confirmación de descargas. Después, revisar en navegador móvil y de escritorio la navegación con teclado, el foco visible, el diálogo de accesibilidad y las descargas sin registro. La revisión estática no reemplaza las pruebas de navegador ni comprueba servicios externos.
+
+En Search Console, utilizar el sitemap existente (`https://rolfwinser.cl/sitemap.xml`) para comprobar indexación y rendimiento de búsqueda. Mantener la analítica de navegación como optativa; revisar en la consola de Analytics la medición mejorada de clics salientes y formularios para evitar datos innecesarios. No modificar la verificación de propiedad sin confirmar el método existente.
